@@ -14,7 +14,7 @@ Hra na skladanie elektrických obvodov z dielov s kontaktmi. Diely sa kladú na 
 - **Príbeh**: 13 zákaziek v dielni po dedovi, od lampy po hudobnú skrinku.
 - **Výučba**: 16 cvičení podľa pracovných listov I až VI (predpoklad, zapojenie, meranie, otázky, záver).
 - **Voľná hra**: všetky diely, zapojenie sa ukladá v prehliadači.
-- **Zošit s teóriou**: skrátené texty z knihy *Od elektrónu po čip* a z hry *Prahové napätie*.
+- **Zošit s teóriou**: vysvetlenia, vysvetlivky k vzorcom, riešené príklady a úlohy podľa knihy *Od elektrónu po čip* a z hry *Prahové napätie*.
 
 ## Snímače
 
@@ -41,7 +41,7 @@ Testy postavia každé ukážkové zapojenie a overia, že splní všetky ciele 
 | `js/sim.js` | Riešič obvodov (uzlová analýza a Newton), prevzatý z Prahového napätia |
 | `js/diely.js` | Súčiastky, vrstvy a spoje |
 | `js/obvod.js` | Beh obvodu v čase, meranie, výpočet tónu |
-| `js/ulohy.js`, `js/teoria.js` | Tutoriál, príbeh, cvičenia a teória |
+| `js/ulohy.js`, `js/teoria.js`, `js/teoria-viac.js` | Tutoriál, príbeh, cvičenia a teória |
 | `js/kresli.js` | Kresba dosky v 3D a zhora |
 | `js/cviko.js`, `js/hra.js`, `js/senzory.js` | Pracovné listy, ovládanie, kamera a zvuk |
 

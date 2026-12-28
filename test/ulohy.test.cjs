@@ -1,6 +1,6 @@
 // Každé ukážkové zapojenie musí splniť všetky ciele svojej úlohy, bez medzier medzi vrstvami.
 const { test } = require('node:test'), assert = require('node:assert');
-const G = require('./nacitaj.cjs')(['sim.js', 'diely.js', 'obvod.js', 'ulohy.js', 'teoria.js'], 'Obvod,DIELY,spoje,vrstvy,daSa,postav,TUTORIAL,PRIBEH,CVIKY,krokyCviku,ocakavana,sedi,TEORIA,bezDiakritiky,teloDielu');
+const G = require('./nacitaj.cjs')(['sim.js', 'diely.js', 'obvod.js', 'ulohy.js', 'teoria.js', 'teoria-viac.js'], 'Obvod,DIELY,spoje,vrstvy,daSa,postav,TUTORIAL,PRIBEH,CVIKY,krokyCviku,ocakavana,sedi,TEORIA,tema,OBRAZKY,bezDiakritiky,teloDielu');
 const { Obvod, DIELY, postav, daSa, TUTORIAL, PRIBEH, CVIKY, krokyCviku, ocakavana, sedi, TEORIA } = G;
 const bez = (O, s) => { for (let i = 0; i < s / .016; i++) O.posun(); };
 // Skúša zásahy hráča, kým nesplní ciele v poradí
@@ -41,3 +41,4 @@ test('vrstvy: susedné sa dotýkajú, cez medzeru prúd netečie', () => {
 });
 test('skrat vypne zdroj, LED bez rezistora zhorí', () => { const s = new Obvod(postav([['B1', 1, 2, 1], ['W3', 1, 2, 1]])); s.zapni(); s.posun(); assert.ok(s.skrat && !s.bezi); const l = new Obvod(postav([['B1', 1, 2, 1], ['D1', 3, 2, 1], ['W3', 1, 2], ['W3', 1, 4]])); l.zapni(); assert.equal(l.posun().length, 1); l.posun(); assert.equal(l.prud('D1'), 0); });
 test('každý diel sa dá položiť a spočítať vo všetkých otočeniach', () => { for (const k in DIELY) for (let r = 0; r < 4; r++) { const O = new Obvod(postav([DIELY[k].kabel ? [k, [4, 3], [6, 3]] : [k, 4, 3, r], ['B1', 0, 0, 1], ['K', [0, 0], [4, 3]], ['K', [0, 2], [6, 3]]])); O.zapni(); O.posun(); assert.ok([...O.x].every(Number.isFinite), k); } });
+test('každá téma sa vykreslí celá a jej obrázky existujú', () => { for (const k in TEORIA) { const t = TEORIA[k]; for (const o of [t.obr, t.obr2]) if (o) assert.ok(G.OBRAZKY[o], k + ' ' + o); for (const c of [true, false]) assert.doesNotMatch(G.tema(k, c), /undefined|NaN/, k); if (k != 'omyly') assert.ok(t.znaky && t.viac.length >= 4 && t.pr && t.ulohy, k); if (t.tab) for (const r of t.tab.riadky) assert.equal(r.length, t.tab.hl.length, k); } });

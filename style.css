@@ -1,12 +1,13 @@
+/* Číslice sú z Roboto Slab (načítané sú len ony), Zilla Slab ich má nerovnako vysoké. */
 :root{--orech:#2c1a10;--orech2:#3c2517;--mosadz:#b58a45;--svetla:#ecc97a;--text:#f6e8cc;--tlm:#dcc59b;--papier:#fbf3df;--ink:#2c1a10;--dob:#9fd38a;--zla:#ffb08f}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{color:var(--text);font:500 17px/1.4 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums;background:radial-gradient(circle at 58% 38%,rgba(255,206,120,.42),rgba(20,8,2,.6) 75%),repeating-linear-gradient(90deg,#7a4a29 0 158px,#5e371d 158px 161px,#734526 161px 318px,#5e371d 318px 321px) #5e371d;background-attachment:fixed}
+body{color:var(--text);font:500 17px/1.4 "Roboto Slab","Zilla Slab",Georgia,serif;background:radial-gradient(circle at 58% 38%,rgba(255,206,120,.42),rgba(20,8,2,.6) 75%),repeating-linear-gradient(90deg,#7a4a29 0 158px,#5e371d 158px 161px,#734526 161px 318px,#5e371d 318px 321px) #5e371d;background-attachment:fixed}
 h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}
 h1,h2,h3{line-height:1.12;font-weight:700;text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-button,select,input[type=text],textarea{font:600 16px "Zilla Slab",Georgia,serif;color:var(--text);background:var(--orech);border:1.5px solid var(--mosadz);border-radius:8px;min-height:44px;padding:8px 14px}
+button,select,input[type=text],textarea{font:600 16px "Roboto Slab","Zilla Slab",Georgia,serif;color:var(--text);background:var(--orech);border:1.5px solid var(--mosadz);border-radius:8px;min-height:44px;padding:8px 14px}
 button{cursor:pointer;touch-action:manipulation;transition:background .15s,transform .1s}
 button:hover:not(:disabled){background:#4a2f1d}
 button:active:not(:disabled){transform:translateY(1px)}
@@ -106,10 +107,10 @@ td small{margin-left:4px;color:var(--tlm)}td i{font-style:normal;font-weight:700
 .por{padding-left:26px}
 #mriezka{width:100%;border-radius:8px}
 .mer{display:grid;gap:7px}
-.mer output{display:block;background:#b9c4a2;color:#17200f;border-radius:6px;padding:8px 12px;font-size:27px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums lining-nums}
+.mer output{display:block;background:#b9c4a2;color:#17200f;border-radius:6px;padding:8px 12px;font-size:27px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .sen{display:grid;gap:6px}
 #video{width:100%;border-radius:8px;max-height:120px;object-fit:cover;background:#000}
-output{font-variant-numeric:tabular-nums lining-nums}
+output{font-variant-numeric:tabular-nums}
 
 dialog{border:2px solid var(--mosadz);border-radius:14px;background:var(--orech);color:var(--text);max-width:min(640px,calc(100vw - 24px));max-height:min(86dvh,760px);padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 dialog[open]{display:flex;flex-direction:column;gap:14px}
@@ -127,7 +128,7 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
 .k1,.k2,.k3{fill:none;stroke-width:3;stroke:#a3202f}.k2{stroke:#1f5f9e}.k3{stroke:#2f6844}.k1b{fill:#a3202f}.k2b{fill:#1f5f9e}
 
 /* kresba dosky */
-svg text{font-family:"Zilla Slab",Georgia,serif;font-weight:700}
+svg text{font-family:"Roboto Slab","Zilla Slab",Georgia,serif;font-weight:700}
 .diel text{fill:#fff;pointer-events:none}
 .sn{fill:#ecc97a;stroke:#6e4d18;stroke-width:2.5}.sn2{fill:none;stroke:#6e4d18;stroke-width:2}
 .kol{fill:#b7996a}.mr{stroke:#dccaa0;stroke-width:2;fill:none}.su{font-size:12px;fill:#5d441c;text-anchor:middle}
@@ -159,3 +160,17 @@ svg text{font-family:"Zilla Slab",Georgia,serif;font-weight:700}
 }
 @media (max-height:760px) and (min-width:761px){body{font-size:16px}#stol{gap:8px;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* zošit s teóriou */
+.strana{background:var(--orech);border:1.5px solid var(--mosadz);border-radius:12px;padding:clamp(16px,4vw,34px);width:100%;display:grid;gap:14px;box-shadow:0 8px 18px rgba(15,6,0,.4)}
+.strana>*{max-width:68ch;min-width:0}.strana h1:focus{outline:none}.strana h2{margin-top:12px;font-size:22px}
+.strana .obr{max-width:480px}
+h4{margin:6px 0 0;font-size:18px;line-height:1.2}
+.znaky{background:#432a19;border-radius:8px;padding:12px 16px}
+.znaky dl{margin:8px 0 0;display:grid;gap:5px}.znaky dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px}.znaky dt{font-weight:700;color:var(--svetla)}.znaky dd{margin:0}
+.podr{display:grid;gap:10px;padding:4px 0}
+.pr{display:grid;gap:6px}.pr ol{padding-left:22px;display:grid;gap:3px}
+.tab{overflow-x:auto}.tab table{min-width:min(100%,420px)}.tab th,.tab td{padding-right:14px}
+details summary{line-height:1.35}#oknoT details,.strana details{margin:-4px 0}details>p{padding:0 0 6px 18px;color:#fff3d9}
+sub,sup{line-height:0;font-size:.72em}
+@media (max-width:480px){.tab table{font-size:15px}.tab th,.tab td{padding-right:8px}.znaky dl div{grid-template-columns:70px minmax(0,1fr)}}
