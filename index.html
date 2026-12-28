@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elektro Dielňa</title>
+<meta name="description" content="Hra na skladanie elektrických obvodov z dielov s kontaktmi. Príbeh, výučba a voľná hra.">
+<meta name="theme-color" content="#3a2012">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="menu" class="obr-menu"></main>
+<main id="zoznam" class="obr-zoznam" hidden></main>
+<main id="stol" hidden>
+  <header>
+    <button id="spatMenu" aria-label="Späť do ponuky">←</button>
+    <h1 id="titul"></h1>
+    <div class="prep" role="group" aria-label="Pohľad na dosku"><button data-pohlad="d3">3D</button><button data-pohlad="top">Zhora</button></div>
+    <button id="zvuk" aria-pressed="true">Zvuk</button>
+    <button id="spusti" class="hlavne">Spustiť</button>
+  </header>
+  <nav id="karty" role="group" aria-label="Panely"><button data-karta="uloha">Úloha</button><button data-karta="diely">Súčiastky</button><button data-karta="pristroje">Prístroje</button></nav>
+  <section id="uloha" class="panel" aria-label="Úloha"></section>
+  <section id="diely" class="panel" aria-label="Zásuvka so súčiastkami"></section>
+  <section id="plocha">
+    <svg id="doska" tabindex="0" role="application" aria-label="Doska 10 × 7 kolíkov. Šípkami sa pohybuješ, Enter položí alebo vyberie diel, R otočí, Delete odstráni."><g id="scena"></g><g id="nad"></g></svg>
+    <p id="sprava" role="status" aria-live="polite"></p>
+    <div id="lista"></div>
+  </section>
+  <section id="pristroje" class="panel" aria-label="Prístroje a snímače">
+    <div id="merace"></div>
+    <div id="senSvetlo" class="sen"><div class="r"><b>Svetlo</b><output id="svetloO"></output></div><video id="video" muted playsinline hidden aria-label="Obraz z kamery"></video><input id="svetlo" type="range" min="0" max="1" step="0.01" aria-label="Svetlo na fotorezistore"><button id="kamera" aria-pressed="false">Merať kamerou</button></div>
+    <div id="senHlas" class="sen"><div class="r"><b>Hluk</b><output id="hlasO"></output></div><input id="hlas" type="range" min="0" max="1" step="0.01" value="0" aria-label="Hluk pri mikrofóne"><button id="mikrofon" aria-pressed="false">Počúvať mikrofónom</button></div>
+    <div id="senZvuk" class="sen"><b>Reproduktor</b><p id="tonO">Ticho</p></div>
+  </section>
+</main>
+<dialog id="okno" aria-labelledby="oknoN"><h2 id="oknoN" tabindex="-1"></h2><div id="oknoT"></div><div class="tl" id="oknoB"></div></dialog>
+<script src="js/sim.js"></script><script src="js/diely.js"></script><script src="js/obvod.js"></script><script src="js/ulohy.js"></script><script src="js/teoria.js"></script><script src="js/kresli.js"></script><script src="js/senzory.js"></script><script src="js/cviko.js"></script><script src="js/hra.js"></script>
+</body>
+</html>
