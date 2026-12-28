@@ -22,6 +22,12 @@ const TEORIA = {
   87: { nazov: 'Odpor voltampérovou metódou', zdroj: KNIHA + ', téma 87', html: '<p>Odpor vypočítaš z nameraného napätia a prúdu: R = U / I. Pri malom odpore pripoj voltmeter priamo na rezistor, prúd voltmetra je zanedbateľný. Pri veľkom odpore daj ampérmeter až za voltmeter.</p><p>Výhoda metódy: rezistor meriaš pri skutočnom prúde a zo série bodov nakreslíš charakteristiku aj žiarovky či diódy.</p>', chyba: 'Merať veľkým prúdom „aby to bolo presnejšie“. Rezistor sa ohreje a jeho odpor sa zmení.' },
   omyly: { nazov: 'Najčastejšie omyly o elektrine', zdroj: KNIHA + ', kapitola 0', html: '<ul><li><b>„Napätie tečie.“</b> Tečie prúd, napätie je rozdiel medzi dvoma bodmi.</li><li><b>„Prúd sa v spotrebiči spotrebuje.“</b> Rovnaký prúd vojde aj vyjde, spotrebuje sa energia.</li><li><b>„Silnejší zdroj pretlačí do spotrebiča viac ampérov.“</b> Odber určí spotrebič, ampéry na zdroji sú maximum.</li><li><b>„Rezistor musí byť pred LED.“</b> V sérii je jedno, na ktorej strane.</li></ul>' }
 };
+// Poradie v zošite. Číselné kľúče by si objekt TEORIA inak zoradil sám.
+const KAPITOLY = [
+  ['Napätie a prúd', ['Z3', 'Z4']], ['Ohmov zákon', ['Z7', '1', 'Z12']], ['Kirchhoffove zákony', ['2', '3']], ['Pasívne prvky', ['Z6', 'Z8', 'Z9', '9']],
+  ['Polovodiče', ['Z5', '17', '20']], ['Aktívne prvky', ['21', '27', '66']], ['Meranie', ['55', '87']], ['Na záver', ['omyly']]
+];
+const PORADIE = KAPITOLY.flatMap(([, K]) => K);
 // Obrázky k teórii. Krivky sú počítané, nie kreslené od oka.
 const _krivka = (f, x1, y1) => { let d = ''; for (let i = 0; i <= 120; i++) { const y = f(i / 120 * x1); if (y > y1) break; d += (d ? 'L' : 'M') + (40 + i / 120 * 240).toFixed(1) + ' ' + (130 - y / y1 * 110).toFixed(1); } return d; };
 const _osi = (x, y) => `<path class="os" d="M40 14V130H290"/><text x="290" y="148" text-anchor="end">${x}</text><text x="46" y="22">${y}</text>`;
