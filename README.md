@@ -4,6 +4,8 @@ Hra na skladanie elektrických obvodov z dielov s kontaktmi. Diely sa kladú na 
 
 ![Nočná lampa v 3D pohľade](docs/ukazka.png)
 
+*Venované môjmu otcovi Miroslavovi Režovi.*
+
 **Autor:** Ing. Vratislav Režo, PhD.
 
 ## Režimy
